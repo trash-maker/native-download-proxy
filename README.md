@@ -352,7 +352,12 @@ npm test            # Vitest + happy-dom (core, worker flow, Angular TestBed, Re
 npm run test:e2e    # Playwright against e2e/server.mjs (LARGE_FILE_MB=2048 by default)
 npm run lint
 npm run size        # budgets: core < 3 kB, worker < 2 kB (min+gzip)
+npm run release     # SemVer bump + CHANGELOG from Conventional Commits, tag vX.Y.Z
 ```
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (enforced by a
+commitlint hook and in CI); versions and [CHANGELOG.md](./CHANGELOG.md) are generated from them.
+See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## License
 

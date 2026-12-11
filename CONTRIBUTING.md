@@ -1,0 +1,62 @@
+# Contributing
+
+## Commit messages: Conventional Commits
+
+Every commit follows [Conventional Commits 1.0](https://www.conventionalcommits.org/):
+
+```
+<type>(<scope>)!: <subject>
+
+<body>
+
+<footer>   e.g. BREAKING CHANGE: …, Closes #12
+```
+
+| Type       | Use for                                   | In CHANGELOG      | Version bump (≥ 1.0 / 0.x) |
+| ---------- | ----------------------------------------- | ----------------- | -------------------------- |
+| `feat`     | a new public capability                   | Features          | minor / patch              |
+| `fix`      | a bug fix                                 | Bug Fixes         | patch / patch              |
+| `perf`     | performance improvement                   | Performance       | patch / patch              |
+| `security` | security hardening                        | Security          | patch / patch              |
+| `revert`   | reverting a previous commit               | Reverts           | patch / patch              |
+| `docs`     | documentation only                        | Documentation     | patch / patch              |
+| `refactor`, `test`, `build`, `ci`, `chore`, `style` | no user-visible change | hidden | patch / patch |
+| `!` or `BREAKING CHANGE:` footer | incompatible API change | flagged ⚠ BREAKING | **major** / **minor** |
+
+Scopes (optional, others only warn): `core`, `sw`, `angular`, `react`, `cli`, `e2e`, `test`,
+`docs`, `build`, `ci`, `deps`, `release`.
+
+Examples:
+
+```
+feat(angular): add isNativeDownload() helper
+fix(sw): do not forward Content-Length for encoded responses
+feat(core)!: rename startTimeoutMs to timeoutMs
+
+BREAKING CHANGE: `startTimeoutMs` is now `timeoutMs`.
+```
+
+`npm install` installs a Husky `commit-msg` hook that runs commitlint; CI lints every commit of a
+pull request. Check the last commit manually with `npm run commitlint`.
+
+## Versioning and changelog
+
+The project follows [Semantic Versioning](https://semver.org/). Versions, `CHANGELOG.md` and tags
+are produced from the commit history by
+[commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version)
+(config in `.versionrc.json`); never edit the version or the changelog by hand.
+
+```sh
+npm run release:dry     # preview the next version and changelog entry
+npm run release         # bump from commits since the last v* tag, update CHANGELOG.md,
+                        # commit "chore(release): vX.Y.Z" and tag vX.Y.Z
+npm run release:minor   # force a bump (also :patch, :major)
+npm run release:pre     # prerelease, e.g. 0.2.0-0
+git push --follow-tags origin <branch> && npm publish
+```
+
+The release runs typecheck, lint, unit tests, build and size budgets first and aborts on failure.
+
+While the version is `0.x`, breaking changes bump the **minor** and features the **patch**
+(SemVer §4: the public API is not yet stable). Leave 0.x deliberately with
+`npx commit-and-tag-version --release-as 1.0.0`.
