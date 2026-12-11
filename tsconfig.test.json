@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "noUncheckedIndexedAccess": false,
+    "declaration": false
+  },
+  "include": ["test", "e2e", "src", "*.ts"],
+  "exclude": ["src/sw.ts", "node_modules", "dist"]
+}

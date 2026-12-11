@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2020", "WebWorker"],
+    "declaration": false,
+    "types": []
+  },
+  "include": ["src/sw.ts", "src/protocol.ts", "src/disposition.ts"],
+  "exclude": ["node_modules", "dist"]
+}

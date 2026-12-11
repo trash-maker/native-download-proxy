@@ -1,0 +1,8 @@
+node_modules/
+dist/
+e2e/.build/
+test-results/
+playwright-report/
+coverage/
+*.log
+.DS_Store
