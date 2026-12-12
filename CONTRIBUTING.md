@@ -7,7 +7,14 @@
   *consumers* need for the `native-download-proxy` CLI; `devEngines` is what contributors need.
 - **npm** `10.9+` (`packageManager` field). Commit `package-lock.json`.
 - Dependencies are saved with **exact versions** (`.npmrc`: `save-exact=true`); updates arrive
-  through Renovate pull requests.
+  through Renovate pull requests (`renovate.json`): weekly, grouped by family (angular, react,
+  lint, unit tests, release tooling, build), committed as `build(deps): …`. Dev-only patch/minor
+  updates automerge when CI is green; majors, 0.x tools (tsdown, rolldown), Playwright and
+  TypeScript always need a review.
+- **Peer dependency ranges** are edited by hand, together with the CI `compat` job that tests the
+  oldest supported versions (Angular 17.0, React 18.3).
+- **Build:** tsdown (Rolldown). The size script and the e2e app bundling use Rolldown too: do not
+  add a second bundler.
 
 ## Commit messages: Conventional Commits
 
