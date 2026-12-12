@@ -62,7 +62,7 @@
   },
   "scripts": {
     "clean": "rimraf dist",
-    "build": "npm run clean && tsup",
+    "build": "npm run clean && tsdown",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.sw.json --noEmit && tsc -p tsconfig.test.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -120,8 +120,9 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rimraf": "^6.1.4",
+    "rolldown": "1.5.0",
     "rxjs": "^7.8.2",
-    "tsup": "^9.0.0",
+    "tsdown": "0.23.10",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.75.0",
     "vitest": "^3.2.7"

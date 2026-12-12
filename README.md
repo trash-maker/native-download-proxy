@@ -346,7 +346,7 @@ binaries and could not download them. Run `npx playwright install firefox webkit
 ## Development
 
 ```sh
-npm run build       # tsup: ESM entries + dist/download-sw.js (minified IIFE)
+npm run build       # tsdown (Rolldown): ESM entries + .d.ts + dist/download-sw.js (minified IIFE)
 npm run typecheck   # tsconfig.json (DOM), tsconfig.sw.json (WebWorker), tests
 npm test            # Vitest + happy-dom (core, worker flow, Angular TestBed, React, SSR)
 npm run test:e2e    # Playwright against e2e/server.mjs (LARGE_FILE_MB=2048 by default)
