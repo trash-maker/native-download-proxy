@@ -1,9 +1,11 @@
 import * as ngCore from '@angular/core';
 import {
   InjectionToken,
+  Injector,
   PLATFORM_ID,
   inject,
   makeEnvironmentProviders,
+  runInInjectionContext,
   type EnvironmentProviders,
   type Provider,
 } from '@angular/core';
@@ -64,7 +66,16 @@ function initializer(fn: () => void): Provider | EnvironmentProviders {
     APP_INITIALIZER?: unknown;
   };
   if (typeof ng.provideAppInitializer === 'function') return ng.provideAppInitializer(fn);
-  return { provide: ng.APP_INITIALIZER, multi: true, useFactory: () => fn };
+  // APP_INITIALIZER functions run outside an injection context: capture the injector in the
+  // factory (which does run in one) and re-enter it, so `fn` can use inject() as on v19+.
+  return {
+    provide: ng.APP_INITIALIZER,
+    multi: true,
+    useFactory: () => {
+      const injector = inject(Injector);
+      return () => runInInjectionContext(injector, fn);
+    },
+  };
 }
 
 /**
