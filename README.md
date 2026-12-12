@@ -328,10 +328,11 @@ Evergreen browsers (latest 2 versions), secure contexts only (HTTPS or `localhos
 | Firefox      | ⚠️ not yet run (expected to work) | ⚠️ not yet run | Private windows have no service workers → blob fallback. |
 | Safari/WebKit | ⚠️ not yet run | ⚠️ not yet run | WebKit has historically not always turned service-worker-generated `attachment` responses in iframes into downloads. If that happens the promise rejects with `TIMEOUT` and no file appears; set `forceFallback: true` for those browsers (blob path, buffered). |
 
-The Playwright config defines Chromium, Firefox and WebKit projects (`E2E_BROWSERS=…` selects
-them). The 0.1.0 suite was run on **Chromium only**: the build container had no Firefox/WebKit
-binaries and could not download them. Run `npx playwright install firefox webkit` and
-`npm run test:e2e` locally to cover them; please report results.
+The Playwright config defines Chromium, Firefox and WebKit projects; select them with
+`npm run test:e2e -- --project=chromium` (works in every shell). The 0.1.0 suite was run on
+**Chromium only**: the build container had no Firefox/WebKit binaries and could not download them.
+Run `npx playwright install firefox webkit` and `npm run test:e2e` locally to cover them; please
+report results.
 
 ## Limitations
 
@@ -354,12 +355,23 @@ binaries and could not download them. Run `npx playwright install firefox webkit
 npm run build       # tsdown (Rolldown): ESM entries + .d.ts + dist/download-sw.js (minified IIFE)
 npm run typecheck   # tsconfig.json (DOM), tsconfig.sw.json (WebWorker), tests
 npm test            # Vitest + happy-dom (core, worker flow, Angular TestBed, React, SSR)
-npm run test:e2e    # Playwright against e2e/server.mjs (LARGE_FILE_MB=2048 by default)
+npm run test:e2e    # Playwright against e2e/server.mjs; one browser: npm run test:e2e -- --project=chromium
 npm run lint
 npm run size        # budgets: core < 3 kB, worker < 2 kB (min+gzip)
 npm run lint:package # publint + arethetypeswrong on the packed tarball
 npm run release     # SemVer bump + CHANGELOG from Conventional Commits, tag vX.Y.Z
 ```
+
+All scripts run unchanged on Windows, macOS and Linux. The e2e options are environment
+variables, whose syntax depends on the shell:
+
+| Variable | Default | bash / zsh | PowerShell | cmd.exe |
+| --- | --- | --- | --- | --- |
+| `LARGE_FILE_MB` (size of the memory test file) | `2048` | `LARGE_FILE_MB=256 npm run test:e2e` | `$env:LARGE_FILE_MB=256; npm run test:e2e` | `set LARGE_FILE_MB=256&& npm run test:e2e` |
+| `E2E_BROWSERS` (alternative to `--project`) | all three | `E2E_BROWSERS=chromium npm run test:e2e` | `$env:E2E_BROWSERS='chromium'; npm run test:e2e` | `set E2E_BROWSERS=chromium&& npm run test:e2e` |
+| `OVERHEAD_BUDGET_MS` (start-overhead budget) | `150` | as above | as above | as above |
+
+In PowerShell and cmd the variable stays set for the rest of the session.
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (enforced by a
 commitlint hook and in CI); versions and [CHANGELOG.md](./CHANGELOG.md) are generated from them.

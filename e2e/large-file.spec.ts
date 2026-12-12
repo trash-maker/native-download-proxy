@@ -2,8 +2,8 @@
  * Large-file streaming: page and service-worker JS heaps must stay roughly
  * flat while a large response is downloaded through the worker.
  *
- * Size: LARGE_FILE_MB (default 2048, i.e. 2 GB; lower it on small CI disks, e.g.
- * `LARGE_FILE_MB=256 npm run test:e2e`). Chromium only: heap
+ * Size: LARGE_FILE_MB (default 2048, i.e. 2 GB; lower it on small disks — see the README,
+ * "Development", for the bash / PowerShell / cmd syntax). Chromium only: heap
  * usage is read over CDP.
  */
 import { stat } from 'node:fs/promises';

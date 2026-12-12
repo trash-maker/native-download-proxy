@@ -3,7 +3,8 @@ import { defineConfig, devices } from '@playwright/test';
 // Chromium names non-ASCII downloads "download" when the locale is not UTF-8 (bare CI containers).
 if (!process.env.LANG && !process.env.LC_ALL) process.env.LANG = 'C.UTF-8';
 
-// Select browsers with E2E_BROWSERS=chromium,firefox,webkit (default: all three).
+// Browsers: `npm run test:e2e -- --project=chromium` (any shell), or the E2E_BROWSERS
+// environment variable (comma-separated; default: all three).
 const wanted = (process.env.E2E_BROWSERS ?? 'chromium,firefox,webkit').split(',').map((s) => s.trim());
 
 export default defineConfig({

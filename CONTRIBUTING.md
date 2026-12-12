@@ -3,9 +3,13 @@
 ## Toolchain
 
 - **Node** `22` (see `.nvmrc`; at least 22.22.3, required by Angular 22, commitlint and the build
-  tools). `nvm use` / `fnm use` pick it up, CI reads the same file. `engines.node` (`>=18`) is what
+  tools). `nvm use`, `fnm use` and Volta pick it up on macOS/Linux/Windows; **nvm-windows** does
+  not read `.nvmrc`: run `nvm install 22` and `nvm use 22`. CI reads the same file. `engines.node` (`>=18`) is what
   *consumers* need for the `native-download-proxy` CLI; `devEngines` is what contributors need.
 - **npm** `10.9+` (`packageManager` field). Commit `package-lock.json`.
+- **Any OS:** npm scripts call Node tools only (no POSIX commands), and `.gitattributes` keeps LF
+  line endings in every checkout. For e2e environment variables in PowerShell or cmd, see the
+  README (Development).
 - Dependencies are saved with **exact versions** (`.npmrc`: `save-exact=true`); updates arrive
   through Renovate pull requests (`renovate.json`): weekly, grouped by family (angular, react,
   lint, unit tests, release tooling, build), committed as `build(deps): …`. Dev-only patch/minor
