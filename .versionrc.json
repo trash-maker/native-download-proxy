@@ -17,6 +17,6 @@
   ],
   "releaseCommitMessageFormat": "chore(release): {{currentTag}}",
   "scripts": {
-    "prerelease": "npm run typecheck && npm run lint && npm test && npm run build && npm run size"
+    "prerelease": "npm run typecheck && npm run lint && npm test && npm run build && npm run size && npm run lint:package"
   }
 }
