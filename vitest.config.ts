@@ -4,11 +4,17 @@ export default defineConfig({
   test: {
     environment: 'happy-dom',
     environmentOptions: {
-      happyDOM: { settings: { disableIframePageLoading: true, disableJavaScriptFileLoading: true } },
+      happyDOM: {
+        settings: {
+          disableJavaScriptFileLoading: true,
+          // Hidden download iframes: allow them, but never navigate (no fetch, no console noise).
+          enableIframePageLoading: true,
+          navigation: { disableChildFrameNavigation: true },
+        },
+      },
     },
     include: ['test/**/*.test.ts'],
     setupFiles: ['test/setup.ts'],
     restoreMocks: true,
-    onConsoleLog: (log) => !log.includes('Iframe page loading is disabled'),
   },
 });
