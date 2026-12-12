@@ -1,5 +1,14 @@
 # Contributing
 
+## Toolchain
+
+- **Node** `22` (see `.nvmrc`; at least 22.22.3, required by Angular 22, commitlint and the build
+  tools). `nvm use` / `fnm use` pick it up, CI reads the same file. `engines.node` (`>=18`) is what
+  *consumers* need for the `native-download-proxy` CLI; `devEngines` is what contributors need.
+- **npm** `10.9+` (`packageManager` field). Commit `package-lock.json`.
+- Dependencies are saved with **exact versions** (`.npmrc`: `save-exact=true`); updates arrive
+  through Renovate pull requests.
+
 ## Commit messages: Conventional Commits
 
 Every commit follows [Conventional Commits 1.0](https://www.conventionalcommits.org/):
