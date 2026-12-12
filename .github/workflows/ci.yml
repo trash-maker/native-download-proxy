@@ -36,6 +36,29 @@ jobs:
       - run: npm run build
       - run: npm run size
 
+  # Unit tests against the OLDEST supported peers (the main jobs use the newest).
+  # Keep in sync with peerDependencies in package.json.
+  compat:
+    runs-on: ubuntu-latest
+    name: compat (Angular 17.0, React 18)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Install the minimum supported Angular and React
+        run: |
+          # --legacy-peer-deps would prune vitest's vite peer: reinstall the locked version.
+          VITE=$(node -p "require('vite/package.json').version")
+          npm i --no-save --legacy-peer-deps \
+            @angular/core@17.0.0 @angular/common@17.0.0 @angular/compiler@17.0.0 \
+            @angular/platform-browser@17.0.0 @angular/platform-browser-dynamic@17.0.0 zone.js@0.14.10 \
+            react@18.3.1 react-dom@18.3.1 @types/react@18.3.32 @types/react-dom@18.3.7 \
+            vite@$VITE
+      - run: npm test
+
   e2e:
     runs-on: ubuntu-latest
     strategy:

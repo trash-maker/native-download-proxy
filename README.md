@@ -56,8 +56,13 @@ See [DESIGN.md](./DESIGN.md) for the reasoning behind each choice.
 npm i native-download-proxy
 ```
 
-ESM only. `@angular/core` / `@angular/common` (>= 17), `rxjs` and `react` (>= 18) are optional
-peer dependencies: install only what your framework already has.
+ESM only. Optional peer dependencies (install only what your framework already has):
+
+| Peer | Supported | Tested in CI |
+| --- | --- | --- |
+| `@angular/core`, `@angular/common` | 17 – 22 | 17.0.0 and 22.x |
+| `rxjs` | `^7.4.0` | 7.x |
+| `react` | 18 – 19 | 18.3 and 19.x |
 
 | Import                                 | Contents                                                  |
 | -------------------------------------- | --------------------------------------------------------- |
