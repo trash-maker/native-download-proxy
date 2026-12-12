@@ -1,3 +1,4 @@
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rolldown } from 'rolldown';
 
@@ -10,6 +11,6 @@ export default async function globalSetup(): Promise<void> {
     platform: 'browser',
     logLevel: 'warn',
   });
-  await bundle.write({ dir: `${root}e2e/.build`, format: 'esm', entryFileNames: '[name].js', codeSplitting: false });
+  await bundle.write({ dir: join(root, 'e2e', '.build'), format: 'esm', entryFileNames: '[name].js', codeSplitting: false });
   await bundle.close();
 }

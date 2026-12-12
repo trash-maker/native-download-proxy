@@ -243,6 +243,7 @@ export function start() {
   );
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// import.meta.main, not an argv/path comparison: on Windows the drive-letter case may differ.
+if (import.meta.main) {
   start().then(() => console.log(`e2e server on ${Object.values(PORTS).join(', ')}`));
 }
