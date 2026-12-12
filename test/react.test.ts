@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { StrictMode, createElement, type ReactNode } from 'react';
+import { StrictMode, createElement, useEffect, type ReactNode } from 'react';
 import { act, cleanup, render, renderHook } from '@testing-library/react';
 import { NativeDownloadProvider, useNativeDownload } from '../src/react';
 import { NativeDownloadError, type DownloadRequest, type NativeDownloader } from '../src/core';
@@ -34,7 +34,11 @@ describe('NativeDownloadProvider', () => {
   it('keeps one real downloader across StrictMode renders', () => {
     const seen = new Set<unknown>();
     function Probe() {
-      seen.add(useNativeDownload().download);
+      const { download } = useNativeDownload();
+      // Committed values only: React 18 StrictMode discards the first render's hooks.
+      useEffect(() => {
+        seen.add(download);
+      });
       return null;
     }
     const { rerender } = render(

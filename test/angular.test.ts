@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ApplicationInitStatus, PLATFORM_ID, inject, provideZonelessChangeDetection } from '@angular/core';
+import { ApplicationInitStatus, PLATFORM_ID, inject } from '@angular/core';
+import { changeDetection, initAngularTestEnvironment } from './angular-compat';
 import { TestBed } from '@angular/core/testing';
-import { BrowserTestingModule, platformBrowserTesting } from '@angular/platform-browser/testing';
 import {
   HttpClient,
   HttpContext,
@@ -27,7 +27,7 @@ import {
 } from '../src/angular';
 import { NativeDownloadError, type DownloadRequest, type NativeDownloader } from '../src/core';
 
-TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting(), { teardown: { destroyAfterEach: true } });
+await initAngularTestEnvironment();
 
 function fakeDownloader(impl?: (req: DownloadRequest) => Promise<void>) {
   const calls: DownloadRequest[] = [];
@@ -46,7 +46,7 @@ function fakeDownloader(impl?: (req: DownloadRequest) => Promise<void>) {
 function configure(downloader: NativeDownloader, interceptors: HttpInterceptorFn[] = []) {
   TestBed.configureTestingModule({
     providers: [
-      provideZonelessChangeDetection(),
+      ...changeDetection(),
       provideHttpClient(withInterceptors([...interceptors, nativeDownloadInterceptor])),
       provideHttpClientTesting(),
       provideNativeDownload(),
@@ -198,7 +198,7 @@ describe('nativeDownloadInterceptor', () => {
 
   it('errors clearly when provideNativeDownload() is missing', async () => {
     TestBed.configureTestingModule({
-      providers: [provideZonelessChangeDetection(), provideHttpClient(withInterceptors([nativeDownloadInterceptor])), provideHttpClientTesting()],
+      providers: [...changeDetection(), provideHttpClient(withInterceptors([nativeDownloadInterceptor])), provideHttpClientTesting()],
     });
     const http = TestBed.inject(HttpClient);
     const err = await firstValueFrom(http.get('/x', { context: nativeDownload() })).catch((e: unknown) => e);
@@ -220,7 +220,7 @@ describe('provideNativeDownload', () => {
     const d = fakeDownloader();
     TestBed.configureTestingModule({
       providers: [
-        provideZonelessChangeDetection(),
+        ...changeDetection(),
         provideNativeDownload(),
         { provide: NATIVE_DOWNLOADER, useValue: d },
         { provide: PLATFORM_ID, useValue: 'server' },
@@ -231,7 +231,7 @@ describe('provideNativeDownload', () => {
   });
 
   it('creates a real downloader from options', () => {
-    TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection(), provideNativeDownload({ scope: '/dl/' })] });
+    TestBed.configureTestingModule({ providers: [...changeDetection(), provideNativeDownload({ scope: '/dl/' })] });
     const d = TestBed.runInInjectionContext(() => inject(NATIVE_DOWNLOADER));
     expect(typeof d.download).toBe('function');
   });
