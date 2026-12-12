@@ -70,7 +70,7 @@
     "size": "node scripts/size.mjs",
     "lint": "eslint .",
     "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run build && npm run size && npm run lint:package",
-    "prepare": "husky || true",
+    "prepare": "husky",
     "commitlint": "commitlint --from HEAD~1 --to HEAD --verbose",
     "release": "commit-and-tag-version",
     "release:dry": "commit-and-tag-version --dry-run",

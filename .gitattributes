@@ -1,0 +1,12 @@
+# Normalize line endings: LF in the repository and in every checkout, on every OS.
+# Shell hooks (.husky/*) and the CLI shebang break with CRLF.
+* text=auto eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.gz binary
+*.tgz binary
+*.zip binary
